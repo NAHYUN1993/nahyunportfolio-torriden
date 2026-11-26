@@ -842,7 +842,10 @@ const TORRIDEN_LIVE_IDS = [204, 201, 203, 208, 202, 206, 205, 207];
 
 function renderTorridenLive() {
   const grid = byId('torriden-live-grid');
-  const items = TORRIDEN_LIVE_IDS.map(findProject).filter(Boolean);
+  const items = TORRIDEN_LIVE_IDS.map(findProject).filter(Boolean).map(item => ({
+    ...item,
+    thumbnail: item.id >= 201 && item.id <= 206 ? `images/torriden-live/${item.id}.jpg` : item.thumbnail
+  }));
   grid.innerHTML = videoCards(items);
   wireCards(grid);
   observeReveals(grid);
