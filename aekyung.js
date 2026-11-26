@@ -680,15 +680,18 @@ function renderWorks() {
       <div class="project-copy"><div><h3>${esc(w.title)}</h3><p class="project-category">${esc(labels[w.id])}</p></div><span class="project-link">자세히 ↗</span></div>
     </button>${caseNotes[w.id] ? `<div class="project-context">${caseNotes[w.id].proof ? `<p class="project-proof">${esc(caseNotes[w.id].proof)}</p>` : ''}${caseNotes[w.id].applied ? `<p class="project-change"><b>적용</b>${esc(caseNotes[w.id].applied.label)}</p>` : ''}${caseNotes[w.id].before ? `<div class="project-change"><b>개선 전</b>${copyList(caseNotes[w.id].before)}</div><div class="project-change"><b>구현 후</b>${copyList(caseNotes[w.id].after)}</div>` : ''}</div>` : ''}</article>`;
   const render = (target, ids) => { $(target).innerHTML = ids.map(id => block(works.find(w => w.id === id))).join(''); };
-  render('#ak-grid', ['onetake', 'out-of-frame']);
+  window.renderTorridenCreative = root => {
+    root.innerHTML = `<div class="torriden-creative-grid">${['onetake', 'out-of-frame'].map(id => block(works.find(w => w.id === id))).join('')}</div>`;
+    watchCardVideos(root);
+  };
   render('#ak-vertical', ['lg-youth', 'pure-solution', 'potting-soil', 'bug-all-kill']);
   render('#ak-workflows', ['interview-workflow', 'production-board']);
   render('#ak-research', ['expression-lab', 'identity-lab']);
 }
 
-function watchCardVideos() {
+function watchCardVideos(root = document) {
   if (reduceMotion) return;
-  document.querySelectorAll('.ak-card-hit').forEach(button => {
+  root.querySelectorAll('.ak-card-hit').forEach(button => {
     const v = button.querySelector('video');
     if (!v) return;
     button.addEventListener('pointerenter', () => { if (matchMedia('(hover: hover)').matches) v.play().catch(() => {}); });
@@ -894,7 +897,7 @@ if (hashTab) {
   archive.querySelector(`[data-ak-tab="${hashTab}"]`).click();
 }
 
-const routeAliases = { featured: 'selected', top: 'hero', work: 'archive', images: 'archive', motion: 'archive', tools: 'archive', about: 'about', stack: 'about', cinematic: 'archive', artfilm: 'archive', commercial: 'archive', liveaction: 'live-action', subtitle: 'archive', 'ai-image': 'archive', photography: 'archive', dashboard: 'archive' };
+const routeAliases = { featured: 'selected', top: 'hero', work: 'archive', images: 'archive', motion: 'archive', tools: 'archive', about: 'about', stack: 'about', cinematic: 'archive', artfilm: 'archive', commercial: 'archive', liveaction: 'archive', 'live-action': 'archive', subtitle: 'archive', 'ai-image': 'archive', photography: 'archive', dashboard: 'archive' };
 function scrollToPortfolioRoute(route) {
   const target = document.getElementById(route);
   if (!target) return;
@@ -931,7 +934,7 @@ const sectionObserver = new IntersectionObserver(entries => {
     if (active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
   });
 }, { rootMargin: '-15% 0px -65% 0px' });
-['hero', 'selected', 'live-action', 'workflows', 'research', 'archive'].forEach(id => sectionObserver.observe(document.getElementById(id)));
+['hero', 'selected', 'workflows', 'research', 'archive'].forEach(id => sectionObserver.observe(document.getElementById(id)));
 })();
 
 

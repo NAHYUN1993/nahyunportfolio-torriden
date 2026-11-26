@@ -11,3 +11,15 @@
 @media(max-width:1000px){.torriden-live-grid {grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media(max-width:660px){.torriden-live-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.torriden-live-grid .card-info{padding:10px;}}
 @media(max-width:345px){.torriden-live-grid {grid-template-columns:1fr;}}
+
+/* Keep the first row of four at the same rhythm as the original selected works. */
+#torriden-featured-grid {margin:0 0 44px;gap:26px}
+#torriden-featured-grid .card-media {aspect-ratio:9/16;background:#e3edf2}
+#torriden-featured-grid .card-media.is-vertical :is(img,video) {object-fit:cover}
+#torriden-featured-grid .card-media.is-horizontal :is(img,video) {object-fit:contain}
+#torriden-featured-grid .card-info h3 {font-size:clamp(1rem,1.35vw,1.35rem)}
+.torriden-creative-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+@media (max-width:760px){
+ #torriden-featured-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;margin-bottom:30px}
+ .torriden-creative-grid {grid-template-columns:1fr}
+}

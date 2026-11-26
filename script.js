@@ -828,7 +828,7 @@ const techStack = [
 ];
 
 /* ── Config ── */
-// Keep the site’s original archive data; the Torriden copy displays live work separately.
+// Torriden-specific projects and source media.
 projects.push({
   id: 208, type: 'video', category: 'liveaction', categoryLabel: '실사 · 인스타그램 릴스',
   title: '왓츠 온 마이 데스크',
@@ -838,15 +838,36 @@ projects.push({
   brief: '책상 위 식물과 관리 고민에서 시작해, 스틱형 영양제의 사용 장면으로 연결했습니다.',
   process: [{title:'데스크 투어 기획',desc:'직원의 식물을 먼저 소개했습니다. 영양제를 뜯어 쓰는 장면과 짧은 자막으로 제품의 쓰임을 설명했습니다.'}]
 });
-const TORRIDEN_LIVE_IDS = [204, 201, 203, 208, 202, 206, 205, 207];
+const TORRIDEN_MEDIA = 'images/torriden-live/';
+const portfolioVideo = (id, title, slug, desc, categoryLabel, details = {}) => ({
+  id, title, desc, categoryLabel, type: 'video', category: 'liveaction', orientation: 'vertical',
+  videoSrc: `videos/${slug}.mp4`, poster: `${TORRIDEN_MEDIA}${slug}.jpg`,
+  thumbnail: `${TORRIDEN_MEDIA}${slug}.jpg`, brief: desc, scenes: [], process: [], ...details
+});
+projects.push(
+  portfolioVideo(310, '그로잉버블', 'growing-bubble-previz', '구도와 카메라 움직임을 Blender 프리비즈로 설계한 발포 정제 광고', 'AI 제품 광고', {
+    category: 'commercial', tools: ['Blender'], badgeLabel: '프리비즈 기반',
+    brief: '원하는 구도와 카메라 움직임을 직접 설계하기 위해 Blender로 프리비즈를 만들었습니다.',
+    process: [
+      {title: '정제 회전과 기포 배치', desc: '정제의 넓은 면이 보이는 각도와 기포의 크기·위치를 먼저 정했습니다.'},
+      {title: '패키지 공개', desc: '기포 사이로 제품이 드러나는 타이밍을 설계하고, 프리비즈를 바탕으로 정제 표면과 투명한 기포를 AI 영상으로 구현했습니다.'}
+    ],
+    scenes: [0,1,2,3].map(i => `${TORRIDEN_MEDIA}growingcompare${i}.jpg`)
+  }),
+  portfolioVideo(209, '블루밍버블 사용법', 'blooming-bubble-howto', '발포 정제를 녹이고 희석해 화분에 주는 과정을 보여주는 실사 사용 가이드', '실사 제품 가이드', {
+    badgeLabel: '사용법', process: [{title:'희석 순서가 보이는 편집', desc:'정제가 물에 녹는 장면부터 병에 나눠 희석하고 화분에 주기까지, 실제 사용 순서대로 구성했습니다.'}]
+  }),
+  portfolioVideo(210, '텃밭 추천 작물', 'garden-crop-guide', '전문가가 텃밭에 심을 작물을 추천하고 배치를 스케치로 설명하는 실사 영상', '실사 정보 가이드'),
+  portfolioVideo(211, '분무형 식물영양제 사용법', 'plant-nutrient-guide', '분무기에 담아 잎에 뿌리는 사용 방법을 실사로 보여주는 짧은 가이드', '실사 제품 가이드'),
+  portfolioVideo(212, '알비료 케이 사용법', 'pellet-fertilizer-guide', '기준 용량과 실제 사용 장면을 짧게 보여주는 실사 가이드', '실사 제품 가이드')
+);
+for (const item of projects.filter(p => p.id >= 201 && p.id <= 206)) item.thumbnail = `${TORRIDEN_MEDIA}${item.id}.jpg`;
+projects.find(p => p.id === 302).title = '그로잉버블 · 마스코트 광고';
+const TORRIDEN_FEATURED_IDS = [310, 208, 207, 209];
 
-function renderTorridenLive() {
-  const grid = byId('torriden-live-grid');
-  const items = TORRIDEN_LIVE_IDS.map(findProject).filter(Boolean).map(item => ({
-    ...item,
-    thumbnail: item.id >= 201 && item.id <= 206 ? `images/torriden-live/${item.id}.jpg` : item.thumbnail
-  }));
-  grid.innerHTML = videoCards(items);
+function renderTorridenFeatured() {
+  const grid = byId('torriden-featured-grid');
+  grid.innerHTML = videoCards(TORRIDEN_FEATURED_IDS.map(findProject));
   wireCards(grid);
   observeReveals(grid);
 }
@@ -854,7 +875,6 @@ function renderTorridenLive() {
 const SECTIONS = [
   { id: 'hero', label: 'LEE NA HYUN' },
   { id: 'selected', label: '대표 영상' },
-  { id: 'live-action', label: '실사 영상' },
   { id: 'workflows', label: '제작 자동화' },
   { id: 'research', label: '캐릭터 연구' },
   { id: 'archive', label: '전체 작업' }
@@ -877,10 +897,10 @@ const AWARDS = { 301: 'LG유플러스 유쓰 AI 쇼츠 페스티벌 우수상', 
 const previewOf = p => p.videoSrc || (PREVIEW[p.id] ? `videos/preview/${PREVIEW[p.id]}.mp4` : '');
 
 /* 대표 작업(aekyung.js)에 이미 나온 작품은 전체 작업 목록에서 뺀다 */
-const ARCHIVE_EXCLUDE = [301, 309, 206];
+const ARCHIVE_EXCLUDE = [301, 309];
 
 // 실사 작업은 데이터와 원본을 보존하고 화면 목록에서만 숨긴다.
-const isVisibleProject = p => p && p.category !== 'liveaction';
+const isVisibleProject = p => Boolean(p);
 
 const FEATURED_IDS = [301, 207, 305];
 
@@ -895,7 +915,7 @@ const WORK_ORDER = [
   308, 306, 305, // 분갈이흙과 넌마늘난양파 자리 교환
   207, 307,  // 가로 영상 첫 번째: 비료 회사 직원의 농사짓기
   7,    // 메디힐 토너패드
-  4, 6, 103, 201, 202, 203, 204, 205, 206
+  4, 6, 103, 209, 202, 203, 210, 211, 212, 206, 208, 204, 205, 201, 310
 ];
 
 function orderedProjects(order) {
@@ -910,6 +930,8 @@ function orderedProjects(order) {
 const WORK_FILTERS = [
   { key: 'ad',       label: '제품 광고' },
   { key: 'guide',    label: '가이드·리뷰' },
+  { key: 'branded',  label: '오리지널·인터뷰' },
+  { key: 'creative', label: '퍼포먼스·트레일러' },
   { key: 'contest',  label: '공모전' },
   { key: 'film',     label: '단편 영화' }
 ];
@@ -917,8 +939,9 @@ const WORK_FILTERS = [
 /* 전체 작업 영상 분류 (AI/실사 대신 콘텐츠 유형으로 나눈다) */
 const WORK_KIND = {
   304: 'ad', 308: 'ad', 305: 'ad', 306: 'ad', 307: 'ad', 302: 'ad', 303: 'ad', 3: 'ad',
-  202: 'guide', 203: 'guide', 206: 'guide',
-  201: 'ad', 204: 'ad',
+  202: 'guide', 203: 'guide', 206: 'guide', 209: 'guide', 210: 'guide', 211: 'guide', 212: 'guide',
+  201: 'ad', 310: 'ad',
+  204: 'branded', 208: 'branded',
   207: 'branded', 205: 'branded',
   4: 'contest', 7: 'contest', 301: 'contest',
   6: 'film', 103: 'film'
@@ -1094,6 +1117,7 @@ function renderWork() {
       window.scrollTo({top: Math.max(0, top - offset - 24), behavior: 'instant'});
     });
   });
+  if (workFilter === 'creative') window.renderTorridenCreative(section.querySelector('#work-grid'));
   wireCards(section);
   observeReveals(section);
   watchWorkGrid();
@@ -1118,6 +1142,7 @@ function videoCategoryPages(items, mixed = false) {
 }
 
 function workCards() {
+  if (workFilter === 'creative') return '';
   const items = orderedProjects().filter(p => !ARCHIVE_EXCLUDE.includes(p.id) && WORK_KIND[p.id] === workFilter);
   if (!items.length) return `<p class="empty">해당 분류의 공개 작업 없음</p>`;
   const pages = videoCategoryPages(items, workFilter === 'branded');
@@ -1555,7 +1580,7 @@ function init() {
   renderHero();
   /* 포트폴리오: 대표 작업·성과·경력은 aekyung.js가 그린다. 아래는 접힌 '전체 작업' 탭 내용 */
   renderWork();
-  renderTorridenLive();
+  renderTorridenFeatured();
   renderImages();
   renderMotion();
   renderTools();
