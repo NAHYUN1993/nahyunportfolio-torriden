@@ -978,7 +978,7 @@ const allProjects = () => projects.concat(dashboardProjects);
 function findProject(id) {
   if (String(id) === '900') return {
     id: 900, title: 'LEE NAHYUN · SHOWREEL', categoryLabel: '브랜드 영상 쇼릴',
-    orientation: 'horizontal', videoSrc: 'videos/showreel-torriden-calm.mp4', poster: 'images/posters/showreel-torriden-calm.jpg'
+    orientation: 'horizontal', videoSrc: 'videos/showreel-torriden-approved.mp4', poster: 'images/posters/showreel-torriden-approved.jpg'
   };
   return allProjects().find(p => String(p.id) === String(id));
 }
