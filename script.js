@@ -855,7 +855,7 @@ projects.push(
     scenes: [0,1,2,3].map(i => `${TORRIDEN_MEDIA}growingcompare${i}.jpg`)
   }),
   portfolioVideo(209, '블루밍버블 사용법', 'blooming-bubble-howto', '발포 정제를 녹이고 희석해 화분에 주는 과정을 보여주는 실사 사용 가이드', '실사 제품 가이드', {
-    badgeLabel: '사용법', thumbnail: `${TORRIDEN_MEDIA}blooming-bubble-pour.jpg`, poster: `${TORRIDEN_MEDIA}blooming-bubble-pour.jpg`, process: [{title:'희석 순서가 보이는 편집', desc:'정제가 물에 녹는 장면부터 병에 나눠 희석하고 화분에 주기까지, 실제 사용 순서대로 구성했습니다.'}]
+    badgeLabel: '사용법', thumbnail: `${TORRIDEN_MEDIA}blooming-bubble-products.jpg`, poster: `${TORRIDEN_MEDIA}blooming-bubble-products.jpg`, process: [{title:'희석 순서가 보이는 편집', desc:'정제가 물에 녹는 장면부터 병에 나눠 희석하고 화분에 주기까지, 실제 사용 순서대로 구성했습니다.'}]
   }),
   portfolioVideo(210, '텃밭 추천 작물', 'garden-crop-guide', '전문가가 텃밭에 심을 작물을 추천하고 배치를 스케치로 설명하는 실사 영상', '실사 정보 가이드'),
   portfolioVideo(211, '분무형 식물영양제 사용법', 'plant-nutrient-guide', '분무기에 담아 잎에 뿌리는 사용 방법을 실사로 보여주는 짧은 가이드', '실사 제품 가이드'),
