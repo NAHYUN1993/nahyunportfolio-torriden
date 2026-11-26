@@ -2,7 +2,7 @@
 window.initPortfolioHero = ({ root, project, esc, openShowreel }) => {
   const intro = document.querySelector('#about');
   root.className = 'showreel-banner';
-  root.innerHTML = `<video class="showreel-background" src="${esc(project.videoSrc)}" poster="${esc(project.poster)}" loop muted playsinline preload="metadata" aria-label="AI 영상 쇼릴, 무음 반복 재생"></video>`;
+  root.innerHTML = `<video class="showreel-background" src="${esc(project.videoSrc)}" poster="${esc(project.poster)}" loop muted playsinline preload="metadata" aria-label="브랜드 영상 쇼릴, 무음 반복 재생"></video>`;
   if (intro) root.append(intro);
   const video = root.querySelector('video');
   root.querySelector('.reel-open')?.addEventListener('click', openShowreel);
